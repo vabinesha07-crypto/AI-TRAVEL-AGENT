@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Your itinerary | TripGenie{% endblock %}
+{% block content %}
+<a class="back" href="/">← Plan another trip</a><section class="result-hero"><p class="eyebrow">YOUR TRIP IS READY</p><h1>{{ plan.destination }}</h1><p>{{ plan.description }}</p><div class="chips"><span>📅 {{ plan.days }} days</span><span>📍 From {{ plan.source }}</span><span>💰 Budget ₹{{ "{:,.0f}".format(plan.budget) }}</span></div></section>
+<div class="result-layout"><section><h2>Day-wise itinerary</h2>{% for day in plan.daily %}<article class="day-card"><div class="day-number">DAY {{ day.day }}</div><div><h3>{{ day.title }}</h3><ul>{% for activity in day.activities %}<li>{{ activity }}</li>{% endfor %}</ul></div></article>{% endfor %}</section>
+<aside><div class="panel"><h2>Estimated budget</h2>{% for name, amount in plan.costs.items() %}<div class="cost-row"><span>{{ name }}</span><strong>₹{{ "{:,.0f}".format(amount) }}</strong></div>{% endfor %}<div class="total"><span>Estimated total</span><strong>₹{{ "{:,.0f}".format(plan.total) }}</strong></div><p class="{{ 'good' if plan.within_budget else 'warning' }}">{{ 'This estimate is within your entered budget.' if plan.within_budget else 'This estimate is above your entered budget.' }}</p></div>
+<div class="panel"><h2>Stay ideas</h2><p class="muted">Illustrative examples only</p>{% for hotel in plan.hotel_examples %}<p>🏨 {{ hotel }}</p>{% endfor %}</div></aside></div>
+<div class="notice">ℹ️ {{ plan.note }}</div>
+{% endblock %}

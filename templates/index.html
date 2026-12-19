@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}TripGenie | Plan a trip{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">YOUR PERSONAL TRIP PLANNER</p><h1>Plan a trip that<br><span>fits your style.</span></h1><p class="muted">Create a sample itinerary and budget in seconds. No account or API key needed.</p></div><div class="hero-art">🌍<div>Explore more.<br>Plan smarter.</div></div></section>
+<section class="panel"><h2>Build your trip</h2><form method="post" class="trip-form">
+<label>Starting city<input name="source" placeholder="e.g. Bengaluru"></label>
+<label>Destination<input name="destination" placeholder="e.g. Ooty" required></label>
+<label>Number of days<input type="number" name="days" min="1" max="14" value="3" required></label>
+<label>Total budget (₹)<input type="number" name="budget" min="0" value="10000" required></label>
+<div class="full"><span class="field-title">Interests</span><div class="checks">{% for item in ["Nature","History","Food","Shopping","Adventure","Culture"] %}<label class="check"><input type="checkbox" name="interests" value="{{ item }}"> {{ item }}</label>{% endfor %}</div></div>
+<label class="full">Travel style<select name="travel_style"><option value="balanced">Balanced</option><option value="relaxed">Relaxed</option><option value="packed">Packed</option></select></label>
+<div class="full"><button class="btn" type="submit">Generate my itinerary →</button></div>
+</form></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">GET INSPIRED</p><h2>Popular destinations</h2></div><span class="muted">Sample local dataset</span></div><div class="dest-grid">{% for p in recommendations %}<div class="dest-card"><div class="dest-icon">{{ ["🏞️","🏰","🌴","🌸","🏖️","⛰️"][loop.index0] }}</div><h3>{{ p.name }}</h3><p>{{ p.state }}</p><small>{{ p.description }}</small></div>{% endfor %}</div></section>
+{% endblock %}
